@@ -7,3 +7,28 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id                 Int       @id @default(autoincrement())
+  email              String?
+  phone              String?
+  countryCode        String?
+  password           String?
+  role               UserRole  @default(CUSTOMER)
+  isProfileCompleted Boolean   @default(false)
+  isDeleted          Boolean   @default(false)
+  isActive           Boolean   @default(true)
+  keys               Json?     // optional
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([email, isDeleted]) // unique only for active email users
+  @@unique([phone, isDeleted]) // unique only for active phone users
+}
+
+enum UserRole {
+  ADMIN
+  SUB_ADMIN
+  CUSTOMER
+  MERCHANT
+}
