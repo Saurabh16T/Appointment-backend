@@ -5,6 +5,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module'; // Adjust path as necessary
 import { PrismaService } from './prisma/prisma.service';
+import { UserModule } from './user/user.module';
+import { GraphQLModule } from './graphql/graphql.module';
 
 @Module({
   imports: [
@@ -14,8 +16,10 @@ import { PrismaService } from './prisma/prisma.service';
       envFilePath: '.env',
     }),
     PrismaModule,
+    UserModule,
+    GraphQLModule,
   ],
   controllers: [AppController],
-  providers: [AppService,PrismaService],
+  providers: [AppService, PrismaService],
 })
 export class AppModule {}
